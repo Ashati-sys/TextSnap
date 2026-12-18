@@ -25,13 +25,13 @@ const FRAME_INTERVAL: Duration = Duration::from_millis(45);
 const AUTO_SCROLL_INTERVAL: Duration = Duration::from_millis(70);
 const MAX_BYTES: usize = 400 * 1024 * 1024;
 
-pub const CANCELLED: &str = "تم إلغاء الالتقاط.";
+pub const CANCELLED: &str = "Capture cancelled.";
 
 /// Run the whole scrolling session. Blocks until the left mouse button is released.
 /// Returns straight RGBA pixels, width and height.
 pub fn run(p: Params) -> Result<(Vec<u8>, u32, u32), String> {
     let monitor = xcap::Monitor::from_point(p.monitor_point.0, p.monitor_point.1)
-        .map_err(|e| format!("تعذر التقاط الشاشة: {e}"))?;
+        .map_err(|e| format!("Could not capture the screen: {e}"))?;
     let mon_x = monitor.x().unwrap_or(0);
     let mon_y = monitor.y().unwrap_or(0);
     let mon_w = monitor.width().map_err(|e| e.to_string())?;
@@ -42,7 +42,7 @@ pub fn run(p: Params) -> Result<(Vec<u8>, u32, u32), String> {
         monitor
             .capture_region(x, 0, w, h)
             .map(|img| Frame::new(img.into_raw(), w as usize, h as usize))
-            .map_err(|e| format!("تعذر التقاط الشاشة: {e}"))
+            .map_err(|e| format!("Could not capture the screen: {e}"))
     };
 
     // Point inside the selection where wheel events are sent.

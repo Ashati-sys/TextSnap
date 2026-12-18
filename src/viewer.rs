@@ -51,7 +51,7 @@ impl Viewer {
         path: &std::path::Path,
         icon: Option<Icon>,
     ) -> Result<Viewer, String> {
-        let pix = Pixmap::load_png(path).map_err(|e| format!("تعذر فتح الصورة: {e}"))?;
+        let pix = Pixmap::load_png(path).map_err(|e| format!("Could not open the image: {e}"))?;
         let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         Self::open(target, &pix, &name, icon)
     }
@@ -67,7 +67,7 @@ impl Viewer {
             .monitor_from_point(cursor.x, cursor.y)
             .or_else(|| target.primary_monitor())
             .or_else(|| target.available_monitors().next())
-            .ok_or("لم أجد أي شاشة")?;
+            .ok_or("No screen found")?;
         let mpos = monitor.position();
         let msize = monitor.size();
         let sf = monitor.scale_factor();
@@ -95,7 +95,7 @@ impl Viewer {
                 .with_window_icon(icon)
                 .with_focused(true)
                 .build(target)
-                .map_err(|e| format!("تعذر فتح نافذة العرض: {e}"))?,
+                .map_err(|e| format!("Could not open the viewer window: {e}"))?,
         );
         let context = softbuffer::Context::new(window.clone()).map_err(|e| e.to_string())?;
         let surface = softbuffer::Surface::new(&context, window.clone()).map_err(|e| e.to_string())?;

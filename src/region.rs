@@ -52,7 +52,7 @@ impl Overlay {
             .monitor_from_point(cursor.x, cursor.y)
             .or_else(|| target.primary_monitor())
             .or_else(|| target.available_monitors().next())
-            .ok_or("لم أجد أي شاشة")?;
+            .ok_or("No screen found")?;
         let mpos = monitor.position();
         let msize = monitor.size();
 
@@ -62,7 +62,7 @@ impl Overlay {
             mpos.y + (msize.height as i32) / 2,
         )
         .and_then(|m| m.capture_image())
-        .map_err(|e| format!("تعذر التقاط الشاشة: {e}"))?;
+        .map_err(|e| format!("Could not capture the screen: {e}"))?;
 
         let mut builder = WindowBuilder::new()
             .with_title("TextSnap")
@@ -91,7 +91,7 @@ impl Overlay {
         let window = Rc::new(
             builder
                 .build(target)
-                .map_err(|e| format!("تعذر فتح نافذة التحديد: {e}"))?,
+                .map_err(|e| format!("Could not open the selection window: {e}"))?,
         );
 
         let context = softbuffer::Context::new(window.clone()).map_err(|e| e.to_string())?;

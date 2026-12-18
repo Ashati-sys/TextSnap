@@ -1,79 +1,84 @@
 # TextSnap
 
-اضغط **Ctrl+7** في أي مكان على Windows، ثم اسحب بالماوس مستطيلاً أزرق شفافاً (مثل تحديد الأيقونات على سطح المكتب). كل ما داخل المستطيل يُلتقط صورةً كما هو تماماً، بالنصوص والصور والألوان:
+A tiny Windows tray app for screenshots of exactly what you select.
 
-- تُنسخ الصورة إلى الحافظة، فتلصقها مباشرة بـ Ctrl+V في Telegram أو Discord أو Word…
-- تُحفظ نسخة PNG في `الصور\TextSnap`.
+Press **Ctrl+7** anywhere, drag a translucent blue rectangle (like selecting icons on the desktop), and everything inside it is captured as an image, exactly as it looks: text, pictures and colours.
 
-يعمل البرنامج في الخلفية من أيقونة بجانب الساعة.
+- The image is **copied to the clipboard**, ready to paste with Ctrl+V into Telegram, Discord, Word…
+- A **PNG copy is saved** to `Pictures\TextSnap`.
+- Need more than fits on screen? Keep dragging and **the page scrolls**, just like selecting text, and TextSnap stitches everything into one tall image.
 
-## الاستخدام
+## Usage
 
-1. اضغط **Ctrl+7**. تتجمد الشاشة ويظهر إطار أزرق رفيع حولها ومؤشر تحديد.
-2. اسحب بالماوس مستطيلاً حول ما تريد، ثم حرّر الزر.
-3. للإلغاء: **Esc** أو زر الماوس الأيمن.
+1. Press **Ctrl+7**. The screen freezes, a thin blue frame appears around it, and the cursor becomes a crosshair.
+2. Drag a rectangle around what you want and release the mouse button.
+3. To cancel: **Esc** or right-click.
 
-### لقطة طويلة (أكثر من الظاهر على الشاشة)
-أثناء رسم المستطيل، أبقِ زر الماوس مضغوطاً و:
-- أدر **عجلة الماوس** للأسفل، أو
-- اسحب المؤشر حتى **أسفل الشاشة** فتنزل الصفحة تلقائياً (مثل تحديد النص).
+### Long (scrolling) capture
+While drawing the rectangle, keep the mouse button held and either:
+- roll the **mouse wheel** down, or
+- drag the cursor to the **bottom of the screen** and the page scrolls by itself (like selecting text).
 
-يختفي المستطيل الأزرق وتصبح الصفحة حيّة، وTextSnap يلتقطها أثناء نزولها ويلصق الأجزاء في صورة واحدة. حرّك المؤشر إلى حيث تريد أن تنتهي الصورة ثم **حرّر الزر**. للإلغاء اضغط Esc قبل تحرير الزر.
+The blue rectangle disappears and the page becomes live. TextSnap captures it while it scrolls and joins the pieces into a single image. Move the cursor to where the image should end and **release the button**. Press Esc before releasing to cancel.
 
-شريط المهام والأشرطة الثابتة أسفل الصفحة لا تدخل في الصورة. العناصر المتحركة (فيديو، إعلانات متحركة) قد تربك اللصق.
+The taskbar and sticky footers are left out automatically. Moving content (videos, animated ads) inside the area can confuse the stitching.
 
-### عارض الصور
-بعد كل لقطة طويلة يفتح TextSnap الصورة في عارضه الخاص. يعرضها **بحجمها الطبيعي** كما كانت على الشاشة تماماً، دون تكبير أو تصغير. إذا كانت أطول من الشاشة يظهر **شريط تمرير** على اليمين:
-- **عجلة الماوس** للنزول والصعود.
-- **اسحب الشريط**، أو انقر في أي مكان عليه للقفز إلى ذلك الموضع.
-- **اسحب الصورة نفسها** بالماوس للأعلى والأسفل.
-- لوحة المفاتيح: الأسهم، Page Up/Down، المسافة، Home/End. وEsc للإغلاق.
+### Image viewer
+After every long capture, TextSnap opens the image in its own viewer, at its **natural size**, exactly as it looked on screen (no zooming needed). If it is taller than the window, a **scrollbar** appears on the right:
+- **Mouse wheel** to scroll.
+- **Drag the scrollbar**, or click anywhere on it to jump there.
+- **Drag the image** itself up and down.
+- Keyboard: arrows, Page Up/Down, Space, Home/End. Esc closes the viewer.
 
-إذا كانت الصورة أعرض من الشاشة، تُصغَّر لتناسب العرض فقط.
+Images wider than the screen are shrunk to fit the width only.
 
-لفتح أي صورة PNG في هذا العارض: انقر عليها بالزر الأيمن ← **Open with** ← **Choose another app** ← اختر `TextSnap.exe`. لا تفعّل خيار «Always» إلا إذا أردته العارض الافتراضي لكل صور PNG.
+To open any PNG in this viewer: right-click it → **Open with** → **Choose another app** → pick `TextSnap.exe`.
 
-### قائمة الأيقونة (زر أيمن)
-التقاط منطقة، فتح آخر صورة (في العارض)، فتح مجلد الصور، الإعدادات، إعادة تحميل الإعدادات، التشغيل مع بدء Windows، خروج.
+### Tray menu (right-click the icon)
+Capture screen region, Open last image (in the viewer), Open images folder, Settings, Reload settings, Start with Windows, Exit.
 
-### ملاحظات
-- يُلتقط ما على الشاشة التي عليها مؤشر الماوس.
-- Ctrl+7 يصبح محجوزاً لـ TextSnap، فلن ينقلك إلى التبويب السابع في المتصفح ما دام البرنامج يعمل.
-- يمكن تشغيل الالتقاط مباشرة بالأمر `TextSnap.exe --region`، مثلاً من اختصار على سطح المكتب.
+### Notes
+- The capture uses the monitor the mouse is on.
+- While TextSnap runs, Ctrl+7 belongs to it (so it no longer switches to the 7th browser tab).
+- `TextSnap.exe --region` starts a capture right away, handy for a desktop shortcut.
 
-## الإعدادات
+## Settings
 
-من القائمة اختر «الإعدادات…» فيُفتح `%APPDATA%\TextSnap\config.json` في Notepad. عدّل واحفظ، ثم اختر «إعادة تحميل الإعدادات».
+Tray menu → **Settings…** opens `%APPDATA%\TextSnap\config.json` in Notepad. Edit, save, then choose **Reload settings**.
 
-| المفتاح | الافتراضي | الوصف |
+| Key | Default | Description |
 |---|---|---|
-| `region_hotkey` | `"ctrl+7"` | الاختصار، مثلاً `"ctrl+shift+s"` أو `"alt+F9"` |
-| `copy_to_clipboard` | `true` | نسخ الصورة إلى الحافظة |
-| `save_to_file` | `true` | حفظها كملف PNG |
-| `show_notification` | `true` | إشعار بعد كل التقاط |
-| `save_dir` | `""` | مجلد الحفظ (فارغ = الصور\TextSnap) |
-| `show_preview` | `"long"` | متى تُفتح الصورة في العارض: `"long"` بعد اللقطات الطويلة، `"always"` بعد كل لقطة، `"never"` أبداً |
+| `region_hotkey` | `"ctrl+7"` | The shortcut, e.g. `"ctrl+shift+s"` or `"alt+F9"` |
+| `copy_to_clipboard` | `true` | Copy the image to the clipboard |
+| `save_to_file` | `true` | Save it as a PNG file |
+| `show_notification` | `true` | Show a notification after each capture |
+| `save_dir` | `""` | Folder for the PNG files (empty = `Pictures\TextSnap`) |
+| `show_preview` | `"long"` | When to open the viewer: `"long"` after long captures, `"always"`, or `"never"` |
 
-## البناء
+## Building
 
-يحتاج Rust (من rustup.rs) وأدوات Visual Studio C++. ثم داخل المجلد:
+You need [Rust](https://rustup.rs) and the Visual Studio C++ build tools ("Desktop development with C++"). Then, in the project folder:
+
 ```
 cargo build --release
 ```
-البرنامج: `target\release\TextSnap.exe`.
 
-ملاحظة: إذا كان **Smart App Control** مفعّلاً في Windows 11 فسيحجب البناء والبرنامج، لأنهما غير موقّعين رقمياً.
+The program is `target\release\TextSnap.exe`. It is a single file with nothing else to install.
 
-## بنية المشروع
+To keep it permanently, copy it somewhere stable (for example `%LOCALAPPDATA%\Programs\TextSnap`), run it from there, and tick **Start with Windows** in the tray menu.
+
+> **Note:** On Windows 11 with **Smart App Control** turned on, the build and the program are blocked because they are not digitally signed. Other users downloading the `.exe` will see a SmartScreen warning for the same reason.
+
+## Project layout
 
 ```
-src/main.rs     أيقونة شريط المهام، الاختصار العام، القائمة، الإشعارات
-src/region.rs   تجميد الشاشة والمستطيل الأزرق والقص
-src/scroll.rs   اللقطة الطويلة: تمرير الصفحة والتقاطها ولصق الأجزاء
-src/output.rs   نسخ الصورة إلى الحافظة وحفظ PNG
-src/config.rs   الإعدادات
-src/viewer.rs   عارض الصور بالحجم الطبيعي مع شريط التمرير
-src/draw.rs     أدوات رسم صغيرة (أيقونة البرنامج)
+src/main.rs     tray icon, global shortcut, menu, notifications
+src/region.rs   frozen screen, blue selection rectangle, cropping
+src/scroll.rs   long capture: scrolling the page, capturing and stitching
+src/viewer.rs   natural-size image viewer with a scrollbar
+src/output.rs   copying to the clipboard and saving PNG files
+src/config.rs   settings
+src/draw.rs     small drawing helpers (app icon)
 ```
 
-المكتبات: `xcap` لالتقاط الشاشة، و`softbuffer` لرسم نافذة التحديد، و`global-hotkey` و`tray-icon` و`tao` للاختصار وأيقونة شريط المهام، و`arboard` للحافظة، و`device_query` لمتابعة الماوس أثناء اللقطة الطويلة، و`tiny-skia` لحفظ PNG.
+Built with: `xcap` (screen capture), `softbuffer` (drawing the selection and viewer windows), `global-hotkey`, `tray-icon` and `tao` (shortcut, tray icon, windows), `arboard` (clipboard), `device_query` (following the mouse during long captures) and `tiny-skia` (PNG).

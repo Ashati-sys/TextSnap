@@ -61,7 +61,7 @@ impl Config {
                 }
                 Err(e) => (
                     Config::default(),
-                    Some(format!("ملف الإعدادات فيه خطأ، سيتم استخدام الإعدادات الافتراضية.\n{e}")),
+                    Some(format!("The settings file has an error, so the default settings are used.\n{e}")),
                 ),
             },
             Err(_) => {

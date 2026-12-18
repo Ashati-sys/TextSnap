@@ -71,7 +71,7 @@ fn main() {
     let manager = match GlobalHotKeyManager::new() {
         Ok(m) => m,
         Err(e) => {
-            message(&format!("تعذر تفعيل الاختصارات العامة: {e}"));
+            message(&format!("Could not enable global shortcuts: {e}"));
             return;
         }
     };
@@ -94,18 +94,18 @@ fn main() {
     // ---- Tray menu ----
     let header = MenuItem::new(header_text(&cfg), false, None);
     let item_region = MenuItem::new(region_item_text(&cfg), true, None);
-    let item_last = MenuItem::new("فتح آخر صورة", false, None);
-    let item_folder = MenuItem::new("فتح مجلد الصور", true, None);
-    let item_settings = MenuItem::new("الإعدادات…", true, None);
-    let item_reload = MenuItem::new("إعادة تحميل الإعدادات", true, None);
+    let item_last = MenuItem::new("Open last image", false, None);
+    let item_folder = MenuItem::new("Open images folder", true, None);
+    let item_settings = MenuItem::new("Settings…", true, None);
+    let item_reload = MenuItem::new("Reload settings", true, None);
     let autostart = autolaunch();
     let item_startup = CheckMenuItem::new(
-        "التشغيل مع بدء Windows",
+        "Start with Windows",
         autostart.is_some(),
         autostart.as_ref().and_then(|a| a.is_enabled().ok()).unwrap_or(false),
         None,
     );
-    let item_quit = MenuItem::new("خروج", true, None);
+    let item_quit = MenuItem::new("Exit", true, None);
     let menu = Menu::new();
     let _ = menu.append_items(&[
         &header,
@@ -258,7 +258,7 @@ fn main() {
                     if let Some(a) = &autostart {
                         let res = if item_startup.is_checked() { a.enable() } else { a.disable() };
                         if let Err(err) = res {
-                            message(&format!("تعذر تغيير إعداد التشغيل التلقائي: {err}"));
+                            message(&format!("Could not change the start-with-Windows setting: {err}"));
                         }
                         item_startup.set_checked(a.is_enabled().unwrap_or(false));
                     }
@@ -280,10 +280,10 @@ fn main() {
                             println!("saved {}", p.display());
                         }
                         let what = match (cfg.copy_to_clipboard, path) {
-                            (true, Some(_)) => "تم نسخ الصورة وحفظها ✓",
-                            (true, None) => "تم نسخ الصورة ✓",
-                            (false, Some(_)) => "تم حفظ الصورة ✓",
-                            (false, None) => "تم ✓",
+                            (true, Some(_)) => "Image copied and saved ✓",
+                            (true, None) => "Image copied ✓",
+                            (false, Some(_)) => "Image saved ✓",
+                            (false, None) => "Done ✓",
                         };
                         if cfg.show_notification {
                             notify(what, path.as_ref().map(|p| p.display().to_string()).as_deref().unwrap_or(""));
@@ -296,7 +296,7 @@ fn main() {
                     Err(msg) => {
                         eprintln!("error: {msg}");
                         if cfg.show_notification {
-                            notify("لم يتم إنشاء صورة", msg);
+                            notify("No image was created", msg);
                         }
                         (&icon_err, msg.clone())
                     }
@@ -342,7 +342,7 @@ fn start_region<T: 'static>(
         Ok(o) => *overlay = Some(o),
         Err(e) => {
             eprintln!("region: {e}");
-            notify("لم يتم الالتقاط", &e);
+            notify("Capture failed", &e);
         }
     }
 }
@@ -413,7 +413,7 @@ fn register_hotkey(manager: &GlobalHotKeyManager, spec: &str, previous: Option<H
     let hk = match HotKey::from_str(spec.trim()) {
         Ok(h) => h,
         Err(e) => {
-            message(&format!("الاختصار \"{spec}\" غير صالح ({e}). سيتم استخدام Ctrl+7."));
+            message(&format!("The shortcut \"{spec}\" is not valid ({e}). Using Ctrl+7 instead."));
             HotKey::from_str("ctrl+7").ok()?
         }
     };
@@ -421,7 +421,7 @@ fn register_hotkey(manager: &GlobalHotKeyManager, spec: &str, previous: Option<H
         Ok(()) => Some(hk),
         Err(e) => {
             message(&format!(
-                "تعذر تسجيل الاختصار {}.\nربما يستخدمه برنامج آخر، أو أن TextSnap يعمل بالفعل.\n\nغيّر \"region_hotkey\" من الإعدادات ثم اختر \"إعادة تحميل الإعدادات\".\n\n({e})",
+                "Could not register the shortcut {}.\nAnother program may be using it, or TextSnap is already running.\n\nChange \"region_hotkey\" in Settings, then choose \"Reload settings\".\n\n({e})",
                 spec.to_uppercase()
             ));
             None
@@ -434,11 +434,11 @@ fn header_text(cfg: &Config) -> String {
 }
 
 fn region_item_text(cfg: &Config) -> String {
-    format!("التقاط منطقة من الشاشة ({})", cfg.region_hotkey.to_uppercase())
+    format!("Capture screen region ({})", cfg.region_hotkey.to_uppercase())
 }
 
 fn tooltip(cfg: &Config) -> String {
-    format!("{APP} — اضغط {} واسحب مستطيلاً لالتقاطه", cfg.region_hotkey.to_uppercase())
+    format!("{APP} — press {} and drag a rectangle to capture it", cfg.region_hotkey.to_uppercase())
 }
 
 fn autolaunch() -> Option<auto_launch::AutoLaunch> {
